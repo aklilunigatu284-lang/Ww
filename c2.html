@@ -1,0 +1,183 @@
+ document.querySelectorAll('.tab-button').forEach((button) => {
+    button.addEventListener('click', () => {
+      const tab = button.getAttribute('data-tab');
+
+      // Update active tab button
+      document.querySelectorAll('.tab-button').forEach((btn) => btn.classList.remove('active'));
+      button.classList.add('active');
+
+      // Update active tab content
+      document.querySelectorAll('.tab-content').forEach((content) => content.classList.remove('active'));
+      document.getElementById(tab).classList.add('active');
+    });
+  });
+
+  // Registration Form Logic
+  document.addEventListener('DOMContentLoaded', () => {
+    loadRegistrations(); // Load saved registrations on page load
+  });
+
+  const form = document.getElementById('registrationForm');
+  const registrationTable = document.getElementById('registrationTable');
+  let editIndex = null;
+
+  // Load registrations from local storage
+  function loadRegistrations() {
+    const registrations = JSON.parse(localStorage.getItem('registrations')) || [];
+    displayRegistrations(registrations);
+  }
+
+  // Save new or updated registration to local storage
+  function saveRegistration(registration) {
+    let registrations = JSON.parse(localStorage.getItem('registrations')) || [];
+    if (editIndex !== null) {
+      registrations[editIndex] = registration;
+      editIndex = null;
+    } else {
+      registrations.push(registration);
+    }
+    localStorage.setItem('registrations', JSON.stringify(registrations));
+    loadRegistrations();
+  }
+
+  // Delete a registration
+  function deleteRegistration(index) {
+    let registrations = JSON.parse(localStorage.getItem('registrations')) || [];
+    registrations.splice(index, 1);
+    localStorage.setItem('registrations', JSON.stringify(registrations));
+    loadRegistrations();
+  }
+
+  // Display registrations in the table
+  function displayRegistrations(registrations) {
+    const tableBody = registrationTable.querySelector('tbody');
+    tableBody.innerHTML = '';
+    registrations.forEach((registration, index) => {
+      const row = `
+        <tr>
+          
+           <td>${registration.emailaddress}</td>
+           <td>${registration.FName}</td>
+          <td>
+            <button class="edit-btn" onclick="editRegistration(${index})">Edit</button>
+            <button class="delete-btn" onclick="deleteRegistration(${index})">Delete</button>
+          </td>
+        </tr>
+      `;
+      tableBody.insertAdjacentHTML('beforeend', row);
+    });
+  }
+
+  // Handle form submission
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const registration = {
+
+      emailaddress.document.getElementByd('emailaddress').value.trim(),
+      mobile.dpcument.getElementByid('liecnseNumber').value.trim(),
+    };
+
+    if (!registration.emailaddress|| !registration.FName) {
+      alert('Please fill out all fields.');
+      return;
+    }
+¿
+    saveRegistration(registration);
+    form.reset();
+  });
+
+  // Edit a registration
+  window.editRegistration = function (index) {
+    const registrations = JSON.parse(localStorage.getItem('registrations')) || [];
+    const registration = registrations[index];
+rs}
+    
+    document.getElementByid('emiladdress')alue=registration.emailaddress;
+    document.getelementById('FName').value=registration .FName;
+    editIndex = index; // Set index for editingnp4 8qx 
+  };
+ 
+
+<script>
+
+function form validation() {
+
+var name = document.getElementById("FName").value;
+
+var email = document.getElementById("email").value;
+
+var mobile = document.getElementById("mobile").value;
+
+// Name validation
+
+if (name == "") {
+
+alert("Please enter your name.");
+
+return false;
+
+}
+
+// Email validation
+
+var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if (!emailPattern.test(email)) {
+
+alert("Please enter a valid email address.");
+
+return false;
+
+}
+
+// Mobile number validation
+
+var mobilePattern = /^\d{10}$/;
+
+if (!mobilePattern.test(mobile)) {
+
+alert("Please enter a valid 10-digit mobile number.");
+
+return false;
+
+}
+
+// If all validations pass, form submission is allowed
+
+Get Concept IT Solutions, Pune’s stories in your inbox
+Join Medium for free t get updates from this writer.
+
+Subscribe
+return true;
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<h2>Registration Form</h2>
+
+<form onsubmit="return validateForm()">
+
+<label for="name">Name:</label>
+
+<input type="text" id="name" name="name" required><br><br>
+
+<label for="email">Email:</label>
+
+<input type="email" id="email" name="email" required><br><br>
+
+<label for="mobile">Mobile:</label>
+
+<input type="text" id="mobile" name="mobile" required><br><br>
+
+<input type="submit" value="Submit">
+
+</form>
+
+</body>
+
+</html>
